@@ -97,6 +97,19 @@ def format_student(rec: dict) -> str:
 
     return f"{name} ({rec['group']}), {age} лет, GPA {rec['gpa']:.2f}"
 
+
+def update_student(rec: dict, **fields) -> dict:
+    for field in fields:
+        if field not in STUDENT_FIELDS:
+            raise KeyError(field)
+
+    updated = rec.copy()
+
+    updated.update(fields)
+    validate_student(updated)
+    return updated
+
+
 if __name__ == '__main__':
     student = make_student(
     "Иванов Иван Иванович",
@@ -122,3 +135,9 @@ if __name__ == '__main__':
     assert type(restored["gpa"]) is float
     
     print(format_student(student))
+    
+    improved = update_student(student, gpa=4.8)
+    assert improved["gpa"] == 4.8
+    assert student["gpa"] == 4.0
+    assert improved is not student
+    print('Проверка прошла')
