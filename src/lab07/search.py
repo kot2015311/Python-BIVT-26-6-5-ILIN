@@ -19,7 +19,7 @@ def binary_search(sorted_nums, x):
             hi = mid -1
     return -1
 
-def two_sum_brute(nums, target):
+def two_sum_brute(nums, target): 
     """Пара (i, j), i < j, nums[i]+nums[j]==target, или None."""
     n = len(nums)
     for i in range(n):
