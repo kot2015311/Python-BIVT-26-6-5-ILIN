@@ -80,6 +80,9 @@ def student_age(rec: dict, today=None) -> int:
 
     if today is None:
         today = date.today()
+    
+    if today < born:
+        raise ValueError("Дата расчёта возраста раньше даты рождения")
 
     years = today.year - born.year
     if (today.month, today.day) < (born.month, born.day):
@@ -104,7 +107,7 @@ def student_from_dict(d: dict) -> dict:
 
 def format_student(rec: dict) -> str:
     parts = rec["fio"].split()
-    surname = parts[0]
+    surname = parts[0].title()
     age = student_age(rec)
 
     initials = ""
@@ -214,7 +217,7 @@ def students_from_csv(path) -> list[dict]:
     with open(path, encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
         if reader.fieldnames != list(STUDENT_FIELDS):
-            raise ValueError('Student: неверный ввод')
+            raise ValueError('Student: неверный ввод столбцов')
         for number, row in enumerate(reader, start=2):
             try:
                 if None in row or any(value is None for value in row.values()):

@@ -34,7 +34,7 @@ def students_from_csv(path) -> list[dict]:
     with open(path, encoding="utf-8", newline="") as file:
         reader = csv.DictReader(file)
         if reader.fieldnames != list(STUDENT_FIELDS):
-            raise ValueError('Student: неверный ввод')
+            raise ValueError('Student: неверный ввод столбцов')
         for number, row in enumerate(reader, start=2):
             try:
                 if None in row or any(value is None for value in row.values()):

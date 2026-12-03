@@ -87,7 +87,7 @@ def student_from_dict(d: dict) -> dict:
 
 def format_student(rec: dict) -> str:
     parts = rec["fio"].split()
-    surname = parts[0]
+    surname = parts[0].title()
     age = student_age(rec)
 
     initials = ""
