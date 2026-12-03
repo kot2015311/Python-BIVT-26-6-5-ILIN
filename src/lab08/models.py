@@ -60,6 +60,9 @@ def student_age(rec: dict, today=None) -> int:
 
     if today is None:
         today = date.today()
+    
+    if today < born:
+        raise ValueError("Дата расчёта возраста раньше даты рождения")
 
     years = today.year - born.year
     if (today.month, today.day) < (born.month, born.day):
