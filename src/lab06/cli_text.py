@@ -11,7 +11,7 @@ def main():
 
     # --- Подкоманда cat ---
     cat_parser = subparsers.add_parser("cat", help="Вывести содержимое файла")
-    cat_parser.add_argument("--input", required=True, help="Путь к файлу")
+    cat_parser.add_argument("--input", required=True, help="Путь к файлу") 
     cat_parser.add_argument("-n", dest="number", action="store_true", help="Нумеровать строки") # -n для нумерации строк, action="store_true" означает, что если флаг указан, то number будет True, иначе False
 
     # --- Подкоманда stats ---
