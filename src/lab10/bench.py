@@ -9,6 +9,8 @@ from src.lab04.io_txt_csv import write_csv
 from src.lab10.linked_list import ll_prepend
 
 
+# Сравниваем, сколько времени нужно, чтобы опустошить list через pop(0) и deque через popleft().
+# Перед каждым из трёх замеров заново наполняем очередь, затем берём медиану.
 def bench_queue(n: int) -> tuple[float, float]:
     context = {"n": n, "deque": deque}
     list_times = repeat(
@@ -22,6 +24,8 @@ def bench_queue(n: int) -> tuple[float, float]:
     return median(list_times), median(deque_times)
 
 
+# Сравниваем n вставок в начало list с n вызовами ll_prepend.
+# Каждый замер начинаем с пустой структуры. Время подготовки в замер не входит.
 def bench_prepend(n: int) -> tuple[float, float]:
     list_times = repeat(
         "items.insert(0, 1)", setup="items = []", number=n, repeat=3,
@@ -33,6 +37,8 @@ def bench_prepend(n: int) -> tuple[float, float]:
     return median(list_times), median(linked_times)
 
 
+# Запускаем оба сравнения для 10 000 и 100 000 операций.
+# Печатаем времена и их отношение, затем записываем строки в CSV.
 def main() -> None:
     path = Path(__file__).resolve().parents[2] / "data" / "lab10" / "bench.csv"
     rows = []
